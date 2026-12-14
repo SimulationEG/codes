@@ -1,0 +1,14 @@
+﻿namespace LmsLinq.Models;
+
+public sealed class Lesson
+{
+    public long Id { get; set; }
+    public long ModuleId { get; set; }
+    public string Title { get; set; } = "";
+    public string? ContentHtml { get; set; }
+    public short? EstimatedMinutes { get; set; }
+    public short SortOrder { get; set; }
+    public bool IsPublished { get; set; }
+    public DateTime? PublishedAtUtc { get; set; }
+}
+
