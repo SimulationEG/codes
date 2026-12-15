@@ -1,4 +1,4 @@
-﻿namespace LmsLinq.Models;
+namespace LmsLinq.Models;
 
 public sealed class Lesson
 {
@@ -10,5 +10,11 @@ public sealed class Lesson
     public short SortOrder { get; set; }
     public bool IsPublished { get; set; }
     public DateTime? PublishedAtUtc { get; set; }
-}
 
+    // Navigations
+    public CourseModule Module { get; set; } = null!;
+    public List<LessonVersion> Versions { get; set; } = [];
+    public List<LearningResource> Resources { get; set; } = [];
+
+    public override string ToString() => $"Lesson {SortOrder}: {Title} (ModuleId={ModuleId})";
+}

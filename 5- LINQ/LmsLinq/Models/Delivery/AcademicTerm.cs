@@ -1,4 +1,4 @@
-﻿namespace LmsLinq.Models;
+namespace LmsLinq.Models;
 
 public sealed class AcademicTerm
 {
@@ -11,5 +11,10 @@ public sealed class AcademicTerm
     public DateOnly RegistrationStartDate { get; set; }
     public DateOnly RegistrationEndDate { get; set; }
     public byte Status { get; set; }
-}
 
+    // Navigations
+    public List<Section> Sections { get; set; } = [];
+    public List<Invoice> Invoices { get; set; } = [];
+
+    public override string ToString() => $"{TermCode} — {Name} (Id={Id})";
+}

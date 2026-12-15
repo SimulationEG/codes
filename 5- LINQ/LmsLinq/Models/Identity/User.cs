@@ -1,4 +1,4 @@
-﻿namespace LmsLinq.Models;
+namespace LmsLinq.Models;
 
 public sealed class User
 {
@@ -14,5 +14,22 @@ public sealed class User
     public byte[] RowVersion { get; set; } = [];
     public byte Status { get; set; }
     public bool IsDeleted { get; set; }
-}
 
+    // Navigations
+    public List<UserRole> UserRoles { get; set; } = [];
+    public StudentProfile? StudentProfile { get; set; }
+    public InstructorProfile? InstructorProfile { get; set; }
+    public List<UserRole> RolesAssignedByMe { get; set; } = [];
+    public List<AuditLog> AuditLogs { get; set; } = [];
+    public List<Announcement> AnnouncementsCreated { get; set; } = [];
+    public List<Assessment> AssessmentsCreated { get; set; } = [];
+    public List<Question> QuestionsCreated { get; set; } = [];
+    public List<AssessmentAttempt> AttemptsGraded { get; set; } = [];
+    public List<AttendanceSession> AttendanceSessionsCreated { get; set; } = [];
+    public List<AttendanceRecord> AttendanceRecordsRecorded { get; set; } = [];
+    public List<Payment> PaymentsCreated { get; set; } = [];
+    public List<LessonVersion> LessonVersionsPublished { get; set; } = [];
+    public List<LearningResourceVersion> ResourceVersionsPublished { get; set; } = [];
+
+    public override string ToString() => $"{FirstName} {LastName} <{Email}> (Id={Id})";
+}

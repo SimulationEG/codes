@@ -1,4 +1,4 @@
-﻿namespace LmsLinq.Models;
+namespace LmsLinq.Models;
 
 public sealed class AttemptAnswer
 {
@@ -10,5 +10,11 @@ public sealed class AttemptAnswer
     public decimal? AwardedPoints { get; set; }
     public string? Feedback { get; set; }
     public DateTime AnsweredAtUtc { get; set; }
-}
 
+    // Navigations
+    public AssessmentAttempt AssessmentAttempt { get; set; } = null!;
+    public Question Question { get; set; } = null!;
+    public QuestionChoice? SelectedChoice { get; set; }
+
+    public override string ToString() => $"Answer Attempt={AssessmentAttemptId} Q={QuestionId} Points={AwardedPoints}";
+}

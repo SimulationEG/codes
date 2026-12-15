@@ -1,4 +1,4 @@
-﻿namespace LmsLinq.Models;
+namespace LmsLinq.Models;
 
 public sealed class Invoice
 {
@@ -14,5 +14,12 @@ public sealed class Invoice
     public DateTime CreatedAtUtc { get; set; }
     public byte[] RowVersion { get; set; } = [];
     public byte Status { get; set; }
-}
 
+    // Navigations
+    public StudentProfile Student { get; set; } = null!;
+    public AcademicTerm Term { get; set; } = null!;
+    public List<InvoiceItem> Items { get; set; } = [];
+    public List<Payment> Payments { get; set; } = [];
+
+    public override string ToString() => $"{InvoiceNumber} Total={TotalAmount} Paid={PaidAmount} {CurrencyCode} Status={Status}";
+}

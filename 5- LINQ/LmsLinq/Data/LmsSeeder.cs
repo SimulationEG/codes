@@ -25,5 +25,6 @@ public static partial class LmsSeeder
         SeedCommunication(db, rng, now);
         SeedAudit(db, rng, now);
         SeedLinqEdgeCases(db, rng, now);
+        WireNavigations(db);
     }
 }

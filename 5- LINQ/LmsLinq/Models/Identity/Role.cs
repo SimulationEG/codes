@@ -1,4 +1,4 @@
-﻿namespace LmsLinq.Models;
+namespace LmsLinq.Models;
 
 public sealed class Role
 {
@@ -8,5 +8,9 @@ public sealed class Role
     public string? Description { get; set; }
     public bool IsSystem { get; set; }
     public bool IsDeleted { get; set; }
-}
 
+    // Navigations
+    public List<UserRole> UserRoles { get; set; } = [];
+
+    public override string ToString() => $"{Code} — {Name}";
+}

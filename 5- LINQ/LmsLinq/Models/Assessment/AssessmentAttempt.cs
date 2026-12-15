@@ -1,4 +1,4 @@
-﻿namespace LmsLinq.Models;
+namespace LmsLinq.Models;
 
 public sealed class AssessmentAttempt
 {
@@ -13,5 +13,12 @@ public sealed class AssessmentAttempt
     public long? GradedByUserId { get; set; }
     public byte[] RowVersion { get; set; } = [];
     public byte Status { get; set; } = 1;
-}
 
+    // Navigations
+    public Assessment Assessment { get; set; } = null!;
+    public Enrollment Enrollment { get; set; } = null!;
+    public User? GradedByUser { get; set; }
+    public List<AttemptAnswer> Answers { get; set; } = [];
+
+    public override string ToString() => $"Attempt #{AttemptNumber} AssessmentId={AssessmentId} Score={Score} Status={Status}";
+}

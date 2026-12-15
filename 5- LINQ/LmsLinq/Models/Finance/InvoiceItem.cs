@@ -1,4 +1,4 @@
-﻿namespace LmsLinq.Models;
+namespace LmsLinq.Models;
 
 public sealed class InvoiceItem
 {
@@ -10,5 +10,10 @@ public sealed class InvoiceItem
     public decimal? LineAmount { get; set; }
     public long? EnrollmentId { get; set; }
     public byte ItemType { get; set; }
-}
 
+    // Navigations
+    public Invoice Invoice { get; set; } = null!;
+    public Enrollment? Enrollment { get; set; }
+
+    public override string ToString() => $"Item {Description} Qty={Quantity} @{UnitPrice}";
+}

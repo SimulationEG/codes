@@ -1,4 +1,4 @@
-﻿namespace LmsLinq.Models;
+namespace LmsLinq.Models;
 
 public sealed class AssessmentType
 {
@@ -10,5 +10,9 @@ public sealed class AssessmentType
     public short SortOrder { get; set; }
     public byte DefaultMaximumAttempts { get; set; }
     public bool IsProctored { get; set; }
-}
 
+    // Navigations
+    public List<Assessment> Assessments { get; set; } = [];
+
+    public override string ToString() => $"{Code} — {Name}";
+}

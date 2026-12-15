@@ -1,4 +1,4 @@
-﻿namespace LmsLinq.Models;
+namespace LmsLinq.Models;
 
 public sealed class StudentProfile
 {
@@ -11,5 +11,12 @@ public sealed class StudentProfile
     public string? EmergencyContactName { get; set; }
     public string? EmergencyContactPhone { get; set; }
     public byte[] RowVersion { get; set; } = [];
-}
 
+    // Navigations
+    public User User { get; set; } = null!;
+    public List<ProgramMembership> Memberships { get; set; } = [];
+    public List<Enrollment> Enrollments { get; set; } = [];
+    public List<Invoice> Invoices { get; set; } = [];
+
+    public override string ToString() => $"{StudentNumber} GPA={CurrentGpa} (UserId={UserId})";
+}

@@ -3,3 +3,6 @@ obj/
 .vs/
 *.user
 *.suo
+*.rsuser
+LmsLinq/MyLinqLazy.cs
+

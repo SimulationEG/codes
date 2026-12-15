@@ -1,4 +1,4 @@
-﻿namespace LmsLinq.Models;
+namespace LmsLinq.Models;
 
 public sealed class UserRole
 {
@@ -8,5 +8,11 @@ public sealed class UserRole
     public DateTime AssignedAtUtc { get; set; }
     public long? AssignedByUserId { get; set; }
     public bool IsDeleted { get; set; }
-}
 
+    // Navigations
+    public User User { get; set; } = null!;
+    public Role Role { get; set; } = null!;
+    public User? AssignedByUser { get; set; }
+
+    public override string ToString() => $"UserRole User={UserId} Role={RoleId}";
+}

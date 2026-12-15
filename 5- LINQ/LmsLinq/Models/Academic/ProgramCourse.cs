@@ -1,4 +1,4 @@
-﻿namespace LmsLinq.Models;
+namespace LmsLinq.Models;
 
 public sealed class ProgramCourse
 {
@@ -7,5 +7,10 @@ public sealed class ProgramCourse
     public int CourseId { get; set; }
     public byte? RecommendedTerm { get; set; }
     public bool IsRequired { get; set; } = true;
-}
 
+    // Navigations
+    public AcademicProgram Program { get; set; } = null!;
+    public Course Course { get; set; } = null!;
+
+    public override string ToString() => $"ProgramCourse ProgramId={ProgramId} CourseId={CourseId} Required={IsRequired}";
+}

@@ -1,4 +1,4 @@
-﻿namespace LmsLinq.Models;
+namespace LmsLinq.Models;
 
 public sealed class QuestionChoice
 {
@@ -7,5 +7,10 @@ public sealed class QuestionChoice
     public string ChoiceText { get; set; } = "";
     public bool IsCorrect { get; set; }
     public short SortOrder { get; set; }
-}
 
+    // Navigations
+    public Question Question { get; set; } = null!;
+    public List<AttemptAnswer> SelectedInAnswers { get; set; } = [];
+
+    public override string ToString() => $"Choice {SortOrder}: {(ChoiceText.Length > 40 ? ChoiceText[..40] + "…" : ChoiceText)} Correct={IsCorrect}";
+}

@@ -1,4 +1,4 @@
-﻿namespace LmsLinq.Models;
+namespace LmsLinq.Models;
 
 public sealed class PaymentMethod
 {
@@ -9,5 +9,9 @@ public sealed class PaymentMethod
     public bool IsActive { get; set; } = true;
     public short SortOrder { get; set; }
     public bool IsOnline { get; set; }
-}
 
+    // Navigations
+    public List<Payment> Payments { get; set; } = [];
+
+    public override string ToString() => $"{Code} — {Name}";
+}

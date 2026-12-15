@@ -1,4 +1,4 @@
-﻿namespace LmsLinq.Models;
+namespace LmsLinq.Models;
 
 public sealed class Assessment
 {
@@ -17,5 +17,13 @@ public sealed class Assessment
     public long CreatedByUserId { get; set; }
     public DateTime CreatedAtUtc { get; set; }
     public byte[] RowVersion { get; set; } = [];
-}
 
+    // Navigations
+    public Section Section { get; set; } = null!;
+    public AssessmentType AssessmentType { get; set; } = null!;
+    public User CreatedByUser { get; set; } = null!;
+    public List<AssessmentQuestion> AssessmentQuestions { get; set; } = [];
+    public List<AssessmentAttempt> Attempts { get; set; } = [];
+
+    public override string ToString() => $"{Title} (Id={Id}, Max={MaximumScore}, Published={IsPublished})";
+}

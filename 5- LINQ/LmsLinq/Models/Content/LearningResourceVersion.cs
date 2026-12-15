@@ -1,4 +1,4 @@
-﻿namespace LmsLinq.Models;
+namespace LmsLinq.Models;
 
 public sealed class LearningResourceVersion
 {
@@ -14,5 +14,10 @@ public sealed class LearningResourceVersion
     public DateTime PublishedAtUtc { get; set; }
     public long PublishedByUserId { get; set; }
     public bool IsCurrent { get; set; }
-}
 
+    // Navigations
+    public LearningResource LearningResource { get; set; } = null!;
+    public User PublishedByUser { get; set; } = null!;
+
+    public override string ToString() => $"ResourceVersion {Id} ResourceId={LearningResourceId} v{VersionNumber}";
+}

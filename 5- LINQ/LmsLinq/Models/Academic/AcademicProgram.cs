@@ -1,4 +1,4 @@
-﻿namespace LmsLinq.Models;
+namespace LmsLinq.Models;
 
 public sealed class AcademicProgram
 {
@@ -11,5 +11,11 @@ public sealed class AcademicProgram
     public decimal RequiredCredits { get; set; }
     public bool IsActive { get; set; } = true;
     public bool IsDeleted { get; set; }
-}
 
+    // Navigations
+    public Department Department { get; set; } = null!;
+    public List<ProgramCourse> ProgramCourses { get; set; } = [];
+    public List<ProgramMembership> Memberships { get; set; } = [];
+
+    public override string ToString() => $"{Code} — {Name} (Id={Id})";
+}

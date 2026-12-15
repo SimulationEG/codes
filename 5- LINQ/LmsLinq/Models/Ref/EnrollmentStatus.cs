@@ -1,4 +1,4 @@
-﻿namespace LmsLinq.Models;
+namespace LmsLinq.Models;
 
 public sealed class EnrollmentStatus
 {
@@ -10,5 +10,9 @@ public sealed class EnrollmentStatus
     public short SortOrder { get; set; }
     public bool CountsTowardCapacity { get; set; }
     public bool AllowsAttendance { get; set; }
-}
 
+    // Navigations
+    public List<Enrollment> Enrollments { get; set; } = [];
+
+    public override string ToString() => $"{Code} — {Name}";
+}

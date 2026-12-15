@@ -34,6 +34,10 @@ public static class LinqOperatorSmoke
         Ok("Select", db.UserList.Select(u => u.Email).Any());
         Ok("SelectMany (enrollments per student via join)",
             db.StudentList.SelectMany(s => db.EnrollmentList.Where(e => e.StudentId == s.Id).Take(1)).Any());
+        Ok("SelectMany (enrollments via navigation)",
+            db.StudentList.SelectMany(s => s.Enrollments.Take(1)).Any());
+        Ok("Navigation graph (Enrollment -> Section -> Course -> Department)",
+            db.EnrollmentList.Select(e => e.Section.Course.Department.Name).Any());
 
         // Joining
         Ok("Join",
@@ -115,6 +119,36 @@ public static class LinqOperatorSmoke
             db.SectionList.Any(s => !db.EnrollmentList.Any(e => e.SectionId == s.Id)));
         Ok("Students without enrollments",
             db.StudentList.Any(s => !db.EnrollmentList.Any(e => e.StudentId == s.Id)));
+
+        // Required navigations must be wired (no NullReference on deep graphs)
+        Ok("Nav required: Enrollment -> Section -> Course -> Department + Student.User",
+            !db.EnrollmentList.Any(e =>
+                e.Section is null || e.Student is null || e.EnrollmentStatus is null
+                || e.ProgramMembership is null || e.Section.Course is null
+                || e.Section.Course.Department is null || e.Student.User is null));
+        Ok("Nav required: Section/Course/Term, Invoice/Payment, Attendance, Attempts/Answers",
+            !db.SectionList.Any(s => s.Course is null || s.Term is null)
+            && !db.InvoiceList.Any(i => i.Student is null || i.Term is null || i.Student.User is null)
+            && !db.PaymentList.Any(p => p.Invoice is null || p.PaymentMethod is null || p.CreatedByUser is null)
+            && !db.AttendanceRecordList.Any(r =>
+                r.AttendanceSession is null || r.Enrollment is null
+                || r.AttendanceStatus is null || r.RecordedByUser is null)
+            && !db.AssessmentAttemptList.Any(a => a.Assessment is null || a.Enrollment is null)
+            && !db.AttemptAnswerList.Any(a => a.AssessmentAttempt is null || a.Question is null)
+            && !db.QuestionList.Any(q => q.Course is null || q.CreatedByUser is null));
+        Ok("Nav optional FK consistency (Section?/GradedBy?/SelectedChoice?)",
+            !db.AnnouncementList.Any(a =>
+                a.CreatedByUser is null
+                || (a.SectionId != null && a.Section is null)
+                || (a.SectionId == null && a.Section != null))
+            && !db.AssessmentAttemptList.Any(a => a.GradedByUserId != null && a.GradedByUser is null)
+            && !db.AttemptAnswerList.Any(a => a.SelectedChoiceId != null && a.SelectedChoice is null));
+        Ok("Nav collections populated (and some intentionally empty)",
+            db.StudentList.Count(s => s.Enrollments.Count > 0) > 1000
+            && db.StudentList.Any(s => s.Enrollments.Count == 0)
+            && db.SectionList.Any(s => s.Enrollments.Count == 0)
+            && db.CourseList.Any(c => c.Sections.Count > 0)
+            && db.AssessmentsList.Any(a => a.Attempts.Count > 0));
 
         Console.WriteLine($"=== {passed} checks passed — dataset ready for LINQ operator quizzes ===");
     }

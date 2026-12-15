@@ -78,12 +78,24 @@ public static partial class LmsSeeder
         // --- students with zero enrollments (left join / Except) ---
         var enrolledStudentIds = db.EnrollmentList.Select(e => e.StudentId).ToHashSet();
         var orphans = db.StudentList.Where(s => !enrolledStudentIds.Contains(s.Id)).Take(20).ToList();
-        // If too few orphans, clear enrollments for some students
+        // If too few orphans, clear enrollments for some students (and dependent rows for FK integrity)
         if (orphans.Count < 20)
         {
             foreach (var s in db.StudentList.OrderByDescending(x => x.Id).Take(20))
             {
-                db.EnrollmentList.RemoveAll(e => e.StudentId == s.Id);
+                var enrollmentIds = db.EnrollmentList.Where(e => e.StudentId == s.Id).Select(e => e.Id).ToHashSet();
+                if (enrollmentIds.Count == 0) continue;
+
+                var attemptIds = db.AssessmentAttemptList
+                    .Where(a => enrollmentIds.Contains(a.EnrollmentId))
+                    .Select(a => a.Id)
+                    .ToHashSet();
+                db.AttemptAnswerList.RemoveAll(a => attemptIds.Contains(a.AssessmentAttemptId));
+                db.AssessmentAttemptList.RemoveAll(a => attemptIds.Contains(a.Id));
+                db.AttendanceRecordList.RemoveAll(r => enrollmentIds.Contains(r.EnrollmentId));
+                foreach (var item in db.InvoiceItemList.Where(i => i.EnrollmentId is long eid && enrollmentIds.Contains(eid)))
+                    item.EnrollmentId = null;
+                db.EnrollmentList.RemoveAll(e => enrollmentIds.Contains(e.Id));
             }
         }
 

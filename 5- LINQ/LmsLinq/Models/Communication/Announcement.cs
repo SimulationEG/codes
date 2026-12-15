@@ -1,4 +1,4 @@
-﻿namespace LmsLinq.Models;
+namespace LmsLinq.Models;
 
 public sealed class Announcement
 {
@@ -12,5 +12,10 @@ public sealed class Announcement
     public DateTime CreatedAtUtc { get; set; }
     public DateTime UpdatedAtUtc { get; set; }
     public byte Status { get; set; }
-}
 
+    // Navigations
+    public Section? Section { get; set; }
+    public User CreatedByUser { get; set; } = null!;
+
+    public override string ToString() => $"{Title} (Id={Id}, Status={Status})";
+}

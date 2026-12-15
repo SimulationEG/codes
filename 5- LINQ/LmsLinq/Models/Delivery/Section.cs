@@ -1,4 +1,4 @@
-﻿namespace LmsLinq.Models;
+namespace LmsLinq.Models;
 
 public sealed class Section
 {
@@ -12,5 +12,16 @@ public sealed class Section
     public byte[] RowVersion { get; set; } = [];
     public byte DeliveryMode { get; set; }
     public byte Status { get; set; }
-}
 
+    // Navigations
+    public Course Course { get; set; } = null!;
+    public AcademicTerm Term { get; set; } = null!;
+    public List<SectionInstructor> Instructors { get; set; } = [];
+    public List<SectionMeetingSlot> MeetingSlots { get; set; } = [];
+    public List<Enrollment> Enrollments { get; set; } = [];
+    public List<Assessment> Assessments { get; set; } = [];
+    public List<AttendanceSession> AttendanceSessions { get; set; } = [];
+    public List<Announcement> Announcements { get; set; } = [];
+
+    public override string ToString() => $"{SectionCode} CourseId={CourseId} Cap={Capacity} Status={Status}";
+}
