@@ -132,6 +132,7 @@ public static partial class LmsSeeder
                     var raw = 35 + rng.NextDouble() * 65;
                     score = Math.Round((decimal)raw, 2);
                     grade = GradeFromScore(raw);
+                    statusId = score >= course.PassingScore ? (byte)2 : (byte)5;
                 }
 
                 db.EnrollmentList.Add(new Enrollment
